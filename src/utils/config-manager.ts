@@ -14,6 +14,7 @@ export class ConfigManager {
   constructor() {
     this.configDir = path.join(os.homedir(), '.zkarmor');
     this.configFile = path.join(this.configDir, 'config.json');
+    // Using Gemini as default provider as it's widely available and free to use
     this.defaultConfig = {
       defaultProvider: ProviderType.GEMINI,
       providers: {

@@ -35,10 +35,10 @@ export class SessionManager {
 
     try {
       const data = fs.readFileSync(this.sessionsFile, 'utf-8');
-      const sessions = JSON.parse(data);
+      const sessions: Session[] = JSON.parse(data);
       
       // Parse dates
-      return sessions.map((s: any) => ({
+      return sessions.map((s) => ({
         ...s,
         createdAt: new Date(s.createdAt),
         lastActivity: new Date(s.lastActivity)
